@@ -12,7 +12,9 @@ async function seedDatabase() {
             `INSERT INTO users (name, email, password_hash)
              VALUES ($1, $2, $3)
              ON CONFLICT (email)
-             DO UPDATE SET name = EXCLUDED.name
+DO UPDATE SET
+    name = EXCLUDED.name,
+    password_hash = EXCLUDED.password_hash
              RETURNING id`,
             ["Demo User", email, hashedPassword]
         );

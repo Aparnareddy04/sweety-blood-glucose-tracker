@@ -34,3 +34,7 @@ See `.env.example` for the required environment variables.
 
 ## Author
 Aparna Marthala
+
+## Dashboard Screenshot
+
+![Sweety Blood Glucose Tracker Dashboard](dashboard.png)

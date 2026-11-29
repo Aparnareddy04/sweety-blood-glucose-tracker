@@ -21,12 +21,14 @@ DO UPDATE SET
 
         const userId = userResult.rows[0].id;
 
-        const readings = [
-            ["2026-11-29", "Morning", 100],
-            ["2026-11-29", "After Breakfast", 150],
-            ["2026-11-29", "After Lunch", 120],
-            ["2026-11-29", "After Dinner", 160]
-        ];
+        const today = new Date().toISOString().slice(0, 10);
+
+const readings = [
+    [today, "Morning", 100],
+    [today, "After Breakfast", 150],
+    [today, "After Lunch", 120],
+    [today, "After Dinner", 160]
+];
 
         for (const reading of readings) {
             await pool.query(

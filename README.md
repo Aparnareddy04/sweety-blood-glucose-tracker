@@ -156,3 +156,14 @@ Aparna Marthala
 - Implement pagination for reading history.
 - Improve dashboard accessibility and visualizations.
 
+
+## Running Tests
+
+Run the backend automated tests from the project root:
+
+```bash
+npm test
+```
+
+The tests use Jest and Supertest to verify the API server response.
+

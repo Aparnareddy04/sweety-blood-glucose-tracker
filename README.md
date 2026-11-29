@@ -139,3 +139,20 @@ Aparna Marthala
 ## Dashboard Screenshot
 
 ![Sweety Blood Glucose Tracker Dashboard](dashboard.png)
+
+
+## Notes
+
+### Assumptions
+- Each user can manage only their own glucose readings.
+- Each user can add a maximum of four readings per day.
+- Each reading slot can be recorded only once per day.
+- Glucose values must be whole numbers between 40 and 600 mg/dL.
+- Future-dated readings are not allowed.
+
+### Future Improvements
+- Add automated backend and frontend tests.
+- Add charts to visualize glucose trends.
+- Implement pagination for reading history.
+- Improve dashboard accessibility and visualizations.
+

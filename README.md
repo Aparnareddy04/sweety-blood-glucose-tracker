@@ -1,15 +1,18 @@
 # Sweety – Blood Glucose Tracker
 
 ## Project Overview
+
 Sweety is a blood glucose tracking web application that allows users to securely manage their daily glucose readings and view reports.
 
 ## Technologies Used
+
 - Frontend: React.js
 - Backend: Node.js and Express.js
 - Database: PostgreSQL
 - Authentication: JWT and bcrypt
 
 ## Features
+
 - User registration and login
 - Secure password hashing
 - Add, view, edit and delete glucose readings
@@ -18,21 +21,119 @@ Sweety is a blood glucose tracking web application that allows users to securely
 - Maximum four readings per day
 - Prevention of duplicate readings for the same date and type
 - Daily, month-to-date and previous-month reports
+- Empty states when no readings are available
 
 ## Installation and Setup
 
-1. Clone the repository.
-2. Install backend dependencies using `npm install`.
-3. Install frontend dependencies by entering the frontend folder and running `npm install`.
-4. Create a `.env` file using `.env.example` as a reference.
-5. Configure your PostgreSQL database.
-6. Start the backend using `node backend/server.js`.
-7. Start the frontend using `npm run dev` from the frontend folder.
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Aparnareddy04/sweety-blood-glucose-tracker.git
+cd sweety-blood-glucose-tracker
+```
+
+### 2. Install Dependencies
+
+Install backend dependencies:
+
+```bash
+npm install
+```
+
+Install frontend dependencies:
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+### 3. Database Setup
+
+Create a PostgreSQL database named `sweety_db`.
+
+Connect to the database and execute the following SQL commands:
+
+```sql
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE glucose_readings (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    reading_date DATE NOT NULL,
+    reading_type VARCHAR(30) NOT NULL,
+    glucose_level INTEGER NOT NULL
+        CHECK (glucose_level BETWEEN 40 AND 600),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT valid_reading_type CHECK (
+        reading_type IN (
+            'Morning',
+            'After Breakfast',
+            'After Lunch',
+            'After Dinner'
+        )
+    ),
+    CONSTRAINT unique_user_daily_reading
+        UNIQUE (user_id, reading_date, reading_type),
+    CONSTRAINT no_future_readings
+        CHECK (reading_date <= CURRENT_DATE)
+);
+```
+
+### 4. Environment Configuration
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Configure your PostgreSQL credentials and JWT secret.
+
+### 5. Start the Backend
+
+From the project root, run:
+
+```bash
+node backend/server.js
+```
+
+### 6. Start the Frontend
+
+Open another terminal and run:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open the local URL displayed in the terminal, usually:
+
+`http://localhost:5173`
+
+### 7. Insert Demo Data
+
+From the project root, run:
+
+```bash
+node backend/seed.js
+```
+
+Demo login credentials:
+
+- Email: `demo@sweety.com`
+- Password: `Demo@123`
 
 ## Environment Variables
+
 See `.env.example` for the required environment variables.
 
+Never commit your actual `.env` file or private secrets to GitHub.
+
 ## Author
+
 Aparna Marthala
 
 ## Dashboard Screenshot

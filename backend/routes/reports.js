@@ -24,6 +24,16 @@ router.get("/daily", async (req, res) => {
                 message: "Date must be in YYYY-MM-DD format"
             });
         }
+        const parsedDate = new Date(date + "T00:00:00Z");
+
+if (
+    isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== date
+) {
+    return res.status(400).json({
+        message: "Invalid date"
+    });
+}
 
         const result = await pool.query(
             `SELECT

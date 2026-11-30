@@ -33,7 +33,10 @@ if (!datePattern.test(reading_date)) {
 
 const parsedDate = new Date(reading_date + "T00:00:00Z");
 
-if (parsedDate.toISOString().slice(0, 10) !== reading_date) {
+if (
+    isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== reading_date
+) {
     return res.status(400).json({
         message: "Invalid date"
     });
@@ -106,11 +109,7 @@ if (Number(countResult.rows[0].count) >= 4) {
     }
 });
 // Get all readings for the logged-in user
-
-// Get all readings for the logged-in user
 router.get("/", async (req, res) => {
-    console.log("GET READINGS ROUTE CALLED");
-
     try {
         const result = await pool.query(
             `SELECT
@@ -125,9 +124,6 @@ router.get("/", async (req, res) => {
              ORDER BY reading_date DESC, created_at DESC`,
             [req.user.id]
         );
-
-        console.log("Readings returned from database:", result.rows);
-
         res.status(200).json({
             message: "Readings fetched successfully",
             readings: result.rows
